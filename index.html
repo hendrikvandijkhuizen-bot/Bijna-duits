@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Bijna Duits</title>
+<meta name="theme-color" content="#EEF2F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101A21" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bijna Duits">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#EEF2F5;--card:#fff;--ink:#14232D;--mut:#546672;--line:#D2DCE2;--pri:#14394F;--prit:#fff;--ac:#C8501E;--der:#1B5DB8;--die:#BE2A4B;--das:#1C7A48;--okb:#DDF0E4;--nob:#F9DFE0;--almb:#FBEBCB}
+@media(prefers-color-scheme:dark){:root{--bg:#101A21;--card:#1A2831;--ink:#E8EFF3;--mut:#9DB0BB;--line:#30434F;--pri:#A9D3EA;--prit:#0D2330;--ac:#F28A55;--der:#86B6FA;--die:#FA90A8;--das:#7CD3A0;--okb:#1B3B2A;--nob:#48242A;--almb:#443618}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:560px;margin:auto;padding:max(12px,env(safe-area-inset-top)) 18px 100px}
+.full #app{padding-bottom:0}
+p{margin:0 0 8px}h1{font-size:28px;margin:10px 0 14px;letter-spacing:-.02em}h2{font-size:18px;margin:28px 0 10px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.mut{color:var(--mut);font-size:15px}.der{color:var(--der)}.die{color:var(--die)}.das{color:var(--das)}
+#nav{position:fixed;inset:auto 0 0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#nav:empty{display:none}
+#nav button{flex:1;border:0;background:none;padding:17px 2px;font-size:14px;color:var(--mut);min-width:0}
+#nav [aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 3px var(--ac)}
+.today{display:flex;gap:20px;align-items:center}
+.today p{margin:0}.big{font-size:24px;font-weight:750;letter-spacing:-.01em;line-height:1.2;margin-bottom:4px!important}
+.ring{position:relative;width:124px;flex:none}.ring svg{display:block;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:var(--line);stroke-width:11}.ring .on{stroke:var(--ac)}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ring b{font-size:32px}.ring span{font-size:13px;color:var(--mut)}
+.lens{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.len{background:var(--pri);color:var(--prit);border:0;border-radius:14px;padding:16px 4px 14px;line-height:1.15}
+.len b{font-size:30px}.len span{font-size:15px;margin-left:4px}.len em{display:block;font-style:normal;font-size:14px;opacity:.85;margin-top:4px}
+.row{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.row span{display:block;color:var(--mut);font-size:15px}.row em{font-style:normal;font-size:14px;color:var(--das)}
+.warn{background:var(--almb);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:14px}
+.ses{min-height:calc(100dvh - max(12px,env(safe-area-inset-top)));display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:12px;padding-bottom:10px;line-height:1.25}
+.x{width:44px;height:44px;border:0;background:none;font-size:20px;margin-left:-12px}
+.prog{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--ac)}
+.body{flex:1;padding-top:14px}
+.foot{position:sticky;bottom:0;background:var(--bg);padding:12px 0 max(16px,env(safe-area-inset-bottom))}
+.lab{color:var(--mut);font-size:15px;font-weight:600}
+.word{font-size:34px;font-weight:750;line-height:1.15;letter-spacing:-.02em;margin:6px 0 10px;overflow-wrap:break-word;hyphens:auto}
+.nl{font-size:22px;margin-bottom:18px}.sent{font-size:19px}.sent.xl{font-size:25px;line-height:1.4;font-weight:500}
+.ans{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.tip,.rule{background:var(--almb);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:16px}.rule p{margin:4px 0 0}
+.base{font-weight:650}
+.gap{display:inline-block;width:3.2em;border-bottom:3px solid var(--ac);height:1em;vertical-align:-.1em}
+.spk{border:0;background:none;color:var(--ac);width:44px;height:44px;padding:10px;vertical-align:middle;margin:-10px 0}
+.spk svg{width:24px;height:24px;display:block}.spk.xl{width:92px;height:92px;border-radius:50%;background:var(--pri);color:var(--prit);margin:0;padding:24px}.spk.xl svg{width:44px;height:44px}
+.listen{display:flex;align-items:center;gap:18px;margin:16px 0 20px}.listen .sec{flex:0 1 auto}
+#inp{width:100%;font-size:20px;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);margin-top:10px}#inp:focus{border-color:var(--ac);outline:0}#inp:disabled{opacity:1;color:var(--mut)}
+.keys{display:flex;gap:8px;margin:8px 0}.keys button{flex:1;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:19px}
+.pri,.sec{min-height:52px;border-radius:14px;padding:10px 16px;font-weight:650;border:2px solid var(--pri);width:100%}
+.pri{background:var(--pri);color:var(--prit)}.sec{background:none;color:var(--ink);border-color:var(--line)}.wide{margin-top:10px}
+.two{display:flex;gap:10px}.two>*{flex:1;width:auto}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.rate button{border:0;border-radius:12px;padding:10px 0;min-height:58px;font-weight:650;font-size:15px;background:var(--card);border:1px solid var(--line)}
+.rate small{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}.rate .r1{background:var(--nob)}.rate .r2{background:var(--almb)}.rate .r3,.rate .r4{background:var(--okb)}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0}.fb p{margin:4px 0 0}.g1{background:var(--nob)}.g2{background:var(--almb)}.g3{background:var(--okb)}.miss{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.nums div{line-height:1.2}.nums b{display:block;font-size:26px;letter-spacing:-.02em}.nums span{font-size:14px;color:var(--mut)}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0}.list li>span:last-child{margin-left:auto;text-align:right;color:var(--mut);font-size:15px}
+details{width:100%}summary{display:flex;justify-content:space-between;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary span{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}details p{margin:8px 0 0;font-size:16px}
+.wl{border-bottom:1px solid var(--line)}.wl>summary{padding:14px 0}
+.stack{display:flex;gap:2px;height:20px;border-radius:6px;overflow:hidden}.stack i,.leg i,.dot{background:var(--line)}.stack .k,.leg .k,.dot.k{background:var(--das)}.stack .m,.leg .m,.dot.m{background:var(--ac)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:10px 0}.leg i,.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;flex:none}
+.bars{display:flex;gap:4px;align-items:flex-end;height:138px}.bars div{flex:1;text-align:center;font-size:12px;min-width:0}.bars i{display:block;background:var(--mut);border-radius:4px 4px 0 0;min-height:2px}.bars .hit{background:var(--ac)}.bars em{font-style:normal;color:var(--mut)}
+.chat{flex:1;display:flex;flex-direction:column;gap:10px;padding-bottom:12px}
+.msg{background:var(--card);border-radius:4px 16px 16px 16px;padding:11px 14px;max-width:88%;align-self:flex-start}.msg.me{align-self:flex-end;background:var(--okb);border-radius:16px 4px 16px 16px}.msg p{margin:0}
+.link{border:0;background:none;color:var(--mut);padding:10px 12px 6px 0;font-size:14px;text-decoration:underline}
+.dlg .foot{border-top:1px solid var(--line)}.ask{font-weight:600;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;min-height:48px}.opt.no{background:var(--nob);color:var(--ink)}.opt small{display:block;font-size:15px;margin-top:4px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.seg button{flex:1;border:0;background:var(--card);min-height:44px;font-size:15px}.seg [aria-pressed=true]{background:var(--pri);color:var(--prit);font-weight:650}
+.chk{display:flex;align-items:center;gap:12px;min-height:46px}.chk input{width:22px;height:22px;accent-color:var(--ac)}
+.fld{display:block;margin:10px 0;font-size:15px}.fld select,.fld input{display:block;width:100%;margin-top:6px;min-height:46px;accent-color:var(--ac)}.fld select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:16px}
+</style>
+</head>
+<body>
+<main id="app"></main><nav id="nav" aria-label="Menu"></nav>
+<script>
+// Kaartformaat: woord | Nederlands | zin | vertaling | grammaticaregel | tip
+// {..} = het woord zelf, [..] = het stukje waar de grammatica in zit.
+const THEMES = { b: 'Basis', s: 'Kennismaken', g: 'Vrienden en gaming', k: 'Skiën' };
+
+const RAW = {
+b: `
+vielleicht|misschien|{Vielleicht} komme ich später.|Misschien kom ik later.
+immer|altijd|Du bist {immer} so pünktlich!|Je bent altijd zo stipt op tijd!
+manchmal|soms|{Manchmal} arbeite ich zu Hause.|Soms werk ik thuis.
+oft|vaak|Wir sehen uns {oft} am Wochenende.|We zien elkaar vaak in het weekend.
+schon|al|Ich habe {schon} gegessen.|Ik heb al gegeten.||schön (met puntjes) = mooi, schon = al.
+noch nicht|nog niet|Ich bin {noch nicht} fertig.|Ik ben nog niet klaar.||fertig = klaar. klar = duidelijk.
+eigentlich|eigenlijk|{Eigentlich} habe ich keine Zeit.|Eigenlijk heb ik geen tijd.
+natürlich|natuurlijk|{Natürlich} helfe ich [dir].|Natuurlijk help ik je.|dat
+weil|omdat|Ich bleibe zu Hause, {weil} ich krank [bin].|Ik blijf thuis omdat ik ziek ben.|weil
+dass|dat (voegwoord)|Ich glaube, {dass} er recht [hat].|Ik geloof dat hij gelijk heeft.|weil|das = dat/het (lidwoord), dass = dat (voegwoord).
+wenn|als, wanneer|{Wenn} es regnet, bleiben wir drinnen.|Als het regent, blijven we binnen.||In een vraag is wanneer wann, niet wenn.
+wer|wie|{Wer} ist das auf dem Foto?|Wie is dat op de foto?||Valse vriend: wer = wie, wie = hoe, wo = waar.
+wie|hoe|{Wie} geht es [dir]?|Hoe gaat het met je?|dat|Valse vriend: wie = hoe, wer = wie.
+wo|waar|{Wo} wohnst du jetzt?|Waar woon je nu?
+warum|waarom|{Warum} lachst du?|Waarom lach je?
+wann|wanneer|{Wann} fängt es an?|Wanneer begint het?
+müssen|moeten|Ich [muss] morgen früh aufstehen.|Ik moet morgen vroeg opstaan.|modal
+dürfen|mogen (toestemming)|[Darf] ich hier sitzen?|Mag ik hier zitten?|modal|Valse vriend: dürfen = mogen. Durven = sich trauen.
+mögen|leuk of lekker vinden|[Magst] du Kaffee?|Hou je van koffie?|modal|Valse vriend: mögen = leuk vinden. Mogen = dürfen.
+können|kunnen|[Kannst] du das bitte wiederholen?|Kun je dat alsjeblieft herhalen?|modal
+wollen|willen|Er [will] heute nicht mitkommen.|Hij wil vandaag niet meekomen.|modal
+möchten|graag willen|Ich {möchte} [einen] Tee, bitte.|Ik wil graag een thee, alsjeblieft.|akk|möchte is beleefder dan will. Het is der Tee.
+werden|worden|Es [wird] langsam dunkel.|Het wordt langzaam donker.|verb
+wissen|weten|Ich [weiß] es leider nicht.|Ik weet het helaas niet.|verb
+geben|geven|[Gibst] du mir bitte das Salz?|Geef je me het zout, alsjeblieft?|verb
+nehmen|nemen|Du [nimmst] den Bus, oder?|Je neemt de bus, toch?|verb|..., oder? aan het eind = ..., toch?
+aussehen|eruitzien|Er [sieht] heute müde aus.|Hij ziet er vandaag moe uit.|verb
+sprechen|spreken|[Sprichst] du auch Englisch?|Spreek je ook Engels?|verb
+essen|eten|Sie [isst] kein Fleisch.|Zij eet geen vlees.|verb
+schlafen|slapen|Er [schläft] noch.|Hij slaapt nog.|verb
+helfen|helpen|Kannst du [mir] kurz {helfen}?|Kun je me even helpen?|dat|p wordt vaak f: helpen → helfen, lopen → laufen.
+brauchen|nodig hebben|Ich {brauche} [einen] Moment.|Ik heb even nodig.|akk|Valse vriend: brauchen = nodig hebben. Gebruiken = benutzen.
+verstehen|begrijpen|Ich {verstehe} das nicht ganz.|Ik begrijp dat niet helemaal.
+bekommen|krijgen|Ich {bekomme} später noch Besuch.|Ik krijg later nog bezoek.||bekommen = krijgen.
+bringen|brengen|Ich {bringe} [dir] das Buch morgen.|Ik breng je het boek morgen.|dat
+anrufen|opbellen|Ich rufe dich morgen [an].|Ik bel je morgen op.|sep|Valse vriend: bellen = blaffen.
+aufstehen|opstaan|Am Sonntag stehe ich spät [auf].|Op zondag sta ik laat op.|sep
+einkaufen|boodschappen doen|Wir kaufen heute zusammen [ein].|We doen vandaag samen boodschappen.|sep
+die Zeit|de tijd|Hast du morgen {Zeit}?|Heb je morgen tijd?||t wordt vaak z aan het begin: tijd → Zeit, tien → zehn.
+die Woche|de week|Nächste {Woche} habe ich frei.|Volgende week heb ik vrij.||k wordt vaak ch: week → Woche, maken → machen.
+das Wetter|het weer|Wie ist [das] {Wetter} bei euch?|Hoe is het weer bij jullie?|gender
+der Tag|de dag|Ich wünsche dir [einen] schönen {Tag}!|Ik wens je een fijne dag!|akk|d wordt vaak t: dag → Tag, drinken → trinken.
+der Abend|de avond|Was machst du heute {Abend}?|Wat doe je vanavond?||vanavond = heute Abend.
+das Haus|het huis|Wir wohnen in [einem] alten {Haus}.|We wonen in een oud huis.|wo
+die Wohnung|het appartement|Meine {Wohnung} ist klein, aber gemütlich.|Mijn appartement is klein, maar gezellig.
+die Stadt|de stad|Ich wohne mitten in [der] {Stadt}.|Ik woon midden in de stad.|wo
+die Straße|de straat|Er wohnt in [der] gleichen {Straße}.|Hij woont in dezelfde straat.|wo|t wordt ss of ß na een klinker: straat → Straße, water → Wasser.
+das Zimmer|de kamer|Mein {Zimmer} ist oben.|Mijn kamer is boven.
+der Zug|de trein|Ich fahre mit [dem] {Zug}.|Ik ga met de trein.|mit
+das Auto|de auto|Wir kommen mit [dem] {Auto}.|We komen met de auto.|mit|Let op: het is das Auto.
+das Fahrrad|de fiets|Ich komme mit [dem] {Fahrrad}.|Ik kom met de fiets.|mit
+das Geld|het geld|Ich habe kein {Geld} dabei.|Ik heb geen geld bij me.
+die Arbeit|het werk|Nach [der] {Arbeit} bin ich müde.|Na het werk ben ik moe.|mit
+das Essen|het eten|Das {Essen} schmeckt super.|Het eten smaakt heerlijk.
+das Wasser|het water|Kann ich ein Glas {Wasser} haben?|Kan ik een glas water krijgen?
+müde|moe|Ich bin heute total {müde}.|Ik ben vandaag ontzettend moe.
+langsam|langzaam|Können Sie bitte {langsam} sprechen?|Kunt u alstublieft langzaam spreken?
+teuer|duur|Das ist mir zu {teuer}.|Dat vind ik te duur.
+einfach|makkelijk, gewoon|Das ist ganz {einfach}.|Dat is heel makkelijk.
+wichtig|belangrijk|Das ist mir sehr {wichtig}.|Dat is heel belangrijk voor me.
+gestern|gisteren|{Gestern} [war] ich krank.|Gisteren was ik ziek.|past
+zusammen|samen|Sollen wir {zusammen} essen?|Zullen we samen eten?||Zullen we ...? = Sollen wir ...?
+fast|bijna|Ich habe es {fast} vergessen.|Ik was het bijna vergeten.||Valse vriend: fast = bijna, niet vast.
+leider|helaas|{Leider} kann ich nicht kommen.|Helaas kan ik niet komen.
+genug|genoeg|Danke, ich habe {genug}.|Dank je, ik heb genoeg.
+`,
+s: `
+heißen|heten|Wie {heißt} du?|Hoe heet je?
+kommen|komen|Ich {komme} aus [den] Niederlanden.|Ik kom uit Nederland.|mit|Nederland is in het Duits meervoud: die Niederlande.
+Freut mich!|Aangenaam!|{Freut mich}, ich bin Jan.|Aangenaam, ik ben Jan.
+kennenlernen|leren kennen|Schön, [dich] {kennenzulernen}!|Leuk je te leren kennen!|pron
+der Name|de naam|Entschuldigung, wie war dein {Name}?|Sorry, hoe was je naam ook alweer?
+beruflich|qua werk|Was machst du {beruflich}?|Wat doe je voor werk?
+das Studium|de studie|Nach [dem] {Studium} will ich reisen.|Na de studie wil ik reizen.|mit
+studieren|studeren (aan de uni)|Was {studierst} du?|Wat studeer je?||Leren voor een toets is lernen, niet studieren.
+wohnen|wonen|Ich {wohne} seit [einem] Jahr allein.|Ik woon al een jaar alleen.|mit
+umziehen|verhuizen|Ich ziehe bald [um].|Ik verhuis binnenkort.|sep
+die Familie|de familie, het gezin|Meine {Familie} wohnt in der Nähe.|Mijn familie woont in de buurt.
+die Geschwister|de broers en zussen|Hast du {Geschwister}?|Heb je broers of zussen?
+der Bruder|de broer|Das ist [mein] {Bruder}.|Dat is mijn broer.|gender
+die Schwester|de zus|Ich wohne bei [meiner] {Schwester}.|Ik woon bij mijn zus.|mit
+die Eltern|de ouders|Meine {Eltern} kommen morgen.|Mijn ouders komen morgen.
+der Freund|de vriend|Ich bin bei [einem] {Freund}.|Ik ben bij een vriend.|mit|mein Freund klinkt vaak als mijn partner. Een vriend = ein Freund von mir.
+die Freundin|de vriendin|Das ist eine {Freundin} von [mir].|Dat is een vriendin van mij.|mit
+alt|oud|Wie {alt} bist du?|Hoe oud ben je?
+nett|aardig|Deine Freunde sind echt {nett}.|Je vrienden zijn echt aardig.||Valse vriend: artig = braaf. Aardig = nett.
+lustig|grappig|Das war wirklich {lustig}!|Dat was echt grappig!
+langweilig|saai|Der Film war ziemlich {langweilig}.|De film was best saai.
+spannend|spannend, boeiend|Dein Job klingt {spannend}.|Je baan klinkt boeiend.
+wirklich|echt, werkelijk|{Wirklich}? Das wusste ich nicht.|Echt? Dat wist ik niet.
+genau|precies|{Genau}, das meine ich.|Precies, dat bedoel ik.
+stimmt|klopt|{Stimmt}, du hast recht.|Klopt, je hebt gelijk.
+klingen|klinken|Das {klingt} gut!|Dat klinkt goed!
+gefallen|bevallen, leuk vinden|Die Stadt {gefällt} [mir] sehr.|Ik vind de stad heel leuk.|dat
+glauben|geloven, denken|Ich {glaube}, er kommt gleich.|Ik denk dat hij zo komt.||gleich = zo meteen (of: gelijk, hetzelfde).
+meinen|bedoelen, vinden|Was {meinst} du damit?|Wat bedoel je daarmee?
+fragen|vragen|Darf ich [dich] etwas {fragen}?|Mag ik je iets vragen?|pron|fragen krijgt de 4e naamval: ich frage dich.
+antworten|antwoorden|Er {antwortet} [mir] nie.|Hij antwoordt me nooit.|dat
+erzählen|vertellen|{Erzähl} [mir] mehr!|Vertel me meer!|dat
+zuhören|luisteren|Hörst du mir überhaupt [zu]?|Luister je eigenlijk wel naar me?|sep
+kennen|kennen|{Kennst} du [ihn] schon?|Ken je hem al?|pron
+treffen|ontmoeten, afspreken met|[Triffst] du heute deine Freunde?|Spreek je vandaag met je vrienden af?|verb
+einladen|uitnodigen|Ich lade dich zum Essen [ein].|Ik nodig je uit om te eten.|sep
+das Wochenende|het weekend|Was hast du am {Wochenende} gemacht?|Wat heb je in het weekend gedaan?||in het weekend = am Wochenende.
+die Einladung|de uitnodiging|Danke für [die] {Einladung}!|Bedankt voor de uitnodiging!|fuer
+feiern|vieren, feesten|Wir {feiern} heute [seinen] Geburtstag.|We vieren vandaag zijn verjaardag.|akk
+der Geburtstag|de verjaardag|Alles Gute zum {Geburtstag}!|Gefeliciteerd met je verjaardag!
+die Party|het feest|Kommst du auch [zur] {Party}?|Kom je ook naar het feest?|zum
+trinken|drinken|Was möchtest du {trinken}?|Wat wil je drinken?
+der Urlaub|de vakantie|Im {Urlaub} schlafe ich viel.|Op vakantie slaap ik veel.
+reisen|reizen|Ich {reise} gern.|Ik reis graag.
+die Sprache|de taal|Deutsch ist eine schöne {Sprache}.|Duits is een mooie taal.
+lernen|leren|Ich {lerne} erst seit [einem] Monat Deutsch.|Ik leer pas een maand Duits.|mit
+sich erinnern|zich herinneren|Erinnerst du [dich] an mich?|Herinner je je mij?|refl
+sich fühlen|zich voelen|Ich fühle [mich] heute besser.|Ik voel me vandaag beter.|refl
+stolz|trots|Ich bin {stolz} auf [dich].|Ik ben trots op je.|aufakk
+Bis bald!|Tot gauw!|{Bis bald}, es war schön!|Tot gauw, het was leuk!
+die Nähe|de buurt|Ich wohne hier in [der] {Nähe}.|Ik woon hier in de buurt.|wo
+vermissen|missen|Ich {vermisse} [meinen] Hund.|Ik mis mijn hond.|akk
+seit|sinds|{Seit} wann lernst du Deutsch?|Sinds wanneer leer je Duits?
+Ihnen|u (3e naamval)|Wie geht es {Ihnen}?|Hoe gaat het met u?||Sie = u, met een hoofdletter. Na geht es wordt het Ihnen.
+Entschuldigung|sorry, pardon|{Entschuldigung}, ist hier noch frei?|Pardon, is het hier nog vrij?
+`,
+g: `
+das Hobby|de hobby|Hast du auch andere {Hobbys}?|Heb je ook andere hobby's?
+die Freizeit|de vrije tijd|Was machst du in [deiner] {Freizeit}?|Wat doe je in je vrije tijd?|wo
+spielen|spelen|Wir {spielen} heute Abend online.|We spelen vanavond online.
+gewinnen|winnen|Wir haben endlich [gewonnen]!|We hebben eindelijk gewonnen!|perf
+verlieren|verliezen|Gestern haben wir leider [verloren].|Gisteren hebben we helaas verloren.|perf
+das Spiel|het spel, de wedstrijd|Das {Spiel} dauert vierzig Minuten.|De wedstrijd duurt veertig minuten.
+der Spieler|de speler|Er ist [ein] sehr guter {Spieler}.|Hij is een heel goede speler.|gender
+die Mannschaft|het team|Unsere {Mannschaft} trainiert dreimal pro Woche.|Ons team traint drie keer per week.
+das Team|het team|Ich spiele in [einem] {Team}.|Ik speel in een team.|wo
+der Gegner|de tegenstander|Wir haben [den] {Gegner} unterschätzt.|We hebben de tegenstander onderschat.|akk
+das Turnier|het toernooi|Nächsten Monat spielen wir [ein] {Turnier}.|Volgende maand spelen we een toernooi.|akk
+die Runde|de ronde, het potje|Spielen wir noch eine {Runde}?|Spelen we nog een potje?
+angreifen|aanvallen|Wir greifen jetzt zusammen [an].|We vallen nu samen aan.|sep
+verteidigen|verdedigen|Wir müssen [den] Turm {verteidigen}.|We moeten de toren verdedigen.|akk
+die Taktik|de tactiek|Wir brauchen eine neue {Taktik}.|We hebben een nieuwe tactiek nodig.
+der Fehler|de fout|Das war [mein] {Fehler}.|Dat was mijn fout.|gender
+üben|oefenen|Ich muss noch viel {üben}.|Ik moet nog veel oefenen.
+besser|beter|Du wirst jeden Tag {besser}.|Je wordt elke dag beter.
+der Rechner|de computer|Mein {Rechner} ist zu langsam.|Mijn computer is te traag.
+der Bildschirm|het beeldscherm|Ich brauche [einen] neuen {Bildschirm}.|Ik heb een nieuw beeldscherm nodig.|akk
+die Tastatur|het toetsenbord|Meine {Tastatur} ist kaputt.|Mijn toetsenbord is kapot.
+das Handy|de mobiel|Wo ist mein {Handy}?|Waar is mijn mobiel?||Valse vriend: das Handy = de telefoon. Handig = praktisch.
+die Verbindung|de verbinding|Die {Verbindung} ist heute schlecht.|De verbinding is vandaag slecht.||schlecht = slecht. schlicht = eenvoudig.
+schnell|snel|Das ging aber {schnell}!|Dat ging snel, zeg!
+stark|sterk|Der Gegner ist echt {stark}.|De tegenstander is echt sterk.
+schwierig|moeilijk|Das letzte Level ist {schwierig}.|Het laatste level is moeilijk.
+anfangen|beginnen|Wann fängst du [an]?|Wanneer begin je?|sep
+aufhören|stoppen|Hör bitte damit [auf]!|Stop daar alsjeblieft mee!|sep
+mitmachen|meedoen|Machst du heute Abend [mit]?|Doe je vanavond mee?|sep
+der Film|de film|Wir schauen heute [einen] {Film}.|We kijken vandaag een film.|akk
+die Serie|de serie|Ich habe die {Serie} schon gesehen.|Ik heb de serie al gezien.
+die Musik|de muziek|Ich höre gern {Musik}.|Ik luister graag muziek.
+das Konzert|het concert|Wir gehen auf [ein] {Konzert}.|We gaan naar een concert.|wohin
+das Lied|het liedje|Kennst du dieses {Lied}?|Ken je dit liedje?
+lesen|lezen|[Liest] du gern?|Lees je graag?|verb
+das Buch|het boek|Ich lese gerade [ein] gutes {Buch}.|Ik lees net een goed boek.|akk
+kochen|koken|Heute {koche} ich für [dich].|Vandaag kook ik voor jou.|fuer
+der Sport|de sport|Machst du viel {Sport}?|Sport je veel?
+der Fußball|het voetbal|Samstags spielen wir {Fußball}.|Op zaterdag voetballen we.
+laufen|lopen, hardlopen|Er [läuft] jeden Morgen.|Hij loopt elke ochtend hard.|verb
+schwimmen|zwemmen|Im Sommer {schwimme} ich im See.|In de zomer zwem ik in het meer.||Valse vriend: der See = het meer, das Meer = de zee.
+wandern|wandelen (in de natuur)|Wir {wandern} gern in [den] Bergen.|We wandelen graag in de bergen.|wo
+das Kino|de bioscoop|Gehen wir [ins] {Kino}?|Gaan we naar de bioscoop?|wohin
+die Kneipe|de kroeg|Wir sitzen in [der] {Kneipe}.|We zitten in de kroeg.|wo
+sich verabreden|afspreken|Wir haben uns für morgen [verabredet].|We hebben voor morgen afgesproken.|perf
+abholen|ophalen|Ich hole dich um acht [ab].|Ik haal je om acht uur op.|sep
+vorbeikommen|langskomen|Komm doch mal [vorbei]!|Kom eens langs!|sep
+die Lust|de zin|Hast du {Lust} auf [einen] Kaffee?|Heb je zin in een koffie?|aufakk
+warten|wachten|Ich {warte} auf [dich].|Ik wacht op je.|aufakk
+sich freuen|blij zijn, zin hebben|Ich freue [mich] auf das Wochenende.|Ik heb zin in het weekend.|refl
+der Spaß|het plezier|Viel {Spaß} heute Abend!|Veel plezier vanavond!
+gern|graag|Ich koche {gern}.|Ik kook graag.||Iets graag doen = werkwoord + gern: ich spiele gern.
+am liebsten|het liefst|Was spielst du {am liebsten}?|Wat speel je het liefst?
+draußen|buiten|Wir sitzen heute {draußen}.|We zitten vandaag buiten.
+die Leute|de mensen|Das sind nette {Leute}.|Dat zijn aardige mensen.
+doof|stom|Das Spiel ist echt {doof}.|Het spel is echt stom.||Valse vriend: doof = stom. Doof (niet horen) = taub.
+krass|heftig, vet|Das war echt {krass}!|Dat was echt heftig!||Informeel, veel gebruikt onder vrienden.
+egal|om het even|Das ist mir {egal}.|Het maakt me niet uit.
+die Nachricht|het bericht|Hast du [meine] {Nachricht} gelesen?|Heb je mijn bericht gelezen?|akk
+schreiben|schrijven|Ich {schreibe} [dir] später.|Ik stuur je later een bericht.|dat
+`,
+k: `
+Ski fahren|skiën|Ich lerne gerade {Ski fahren}.|Ik ben net aan het leren skiën.
+die Piste|de piste|Die blaue {Piste} ist einfach.|De blauwe piste is makkelijk.
+der Skilift|de skilift|Wir fahren mit [dem] {Skilift} nach oben.|We gaan met de skilift omhoog.|mit
+die Gondel|de gondel|Wir treffen uns an [der] {Gondel}.|We zien elkaar bij de gondel.|wo
+der Schnee|de sneeuw|Heute Nacht ist viel {Schnee} gefallen.|Vannacht is er veel sneeuw gevallen.
+schneien|sneeuwen|Es {schneit} seit gestern.|Het sneeuwt sinds gisteren.
+der Skipass|de skipas|Ich brauche [einen] {Skipass} für drei Tage.|Ik heb een skipas voor drie dagen nodig.|akk
+die Skier|de ski's|Meine {Skier} stehen vor der Hütte.|Mijn ski's staan voor de hut.
+ausleihen|huren, lenen|Wo kann man hier Skier {ausleihen}?|Waar kun je hier ski's huren?
+der Skischuh|de skischoen|Meine {Skischuhe} sind zu eng.|Mijn skischoenen zijn te krap.
+der Helm|de helm|Trägst du [einen] {Helm}?|Draag je een helm?|akk
+die Skibrille|de skibril|Ohne {Skibrille} sehe ich nichts.|Zonder skibril zie ik niets.
+der Handschuh|de handschoen|Ich habe [meinen] {Handschuh} verloren.|Ik ben mijn handschoen kwijt.|akk
+die Jacke|de jas|Die {Jacke} ist nicht wasserdicht.|De jas is niet waterdicht.
+der Stock|de stok|Ich habe [einen] {Stock} verloren.|Ik ben een stok kwijt.|akk
+der Berg|de berg|Wir stehen ganz oben auf [dem] {Berg}.|We staan helemaal boven op de berg.|wo
+das Tal|het dal|Wir fahren zurück [ins] {Tal}.|We gaan terug naar het dal.|wohin
+die Hütte|de (berg)hut|Mittags essen wir in [der] {Hütte}.|'s Middags eten we in de hut.|wo
+der Skilehrer|de skileraar|Unser {Skilehrer} ist sehr geduldig.|Onze skileraar is heel geduldig.
+der Skikurs|de skiles|Ich habe [einen] {Skikurs} gebucht.|Ik heb een skiles geboekt.|akk
+der Anfänger|de beginner|Ich bin noch {Anfänger}.|Ik ben nog een beginner.||Zonder ein: ich bin Anfänger, ich bin Student.
+fahren|rijden, gaan|[Fährst] du lieber Ski oder Snowboard?|Ga je liever skiën of snowboarden?|verb
+stürzen|vallen|Ich bin gestern [gestürzt].|Ik ben gisteren gevallen.|perf
+bremsen|remmen|Du musst früher {bremsen}.|Je moet eerder remmen.
+die Kurve|de bocht|Nimm die {Kurve} etwas langsamer!|Neem de bocht wat langzamer!
+steil|steil|Diese Piste ist mir zu {steil}.|Deze piste is me te steil.
+glatt|glad|Vorsicht, hier ist es {glatt}!|Voorzichtig, hier is het glad!
+vorsichtig|voorzichtig|Fahr bitte {vorsichtig}!|Rij alsjeblieft voorzichtig!
+die Lawinengefahr|het lawinegevaar|Heute ist die {Lawinengefahr} hoch.|Vandaag is het lawinegevaar hoog.
+gesperrt|afgesloten|Die schwarze Piste ist heute {gesperrt}.|De zwarte piste is vandaag afgesloten.
+geöffnet|open|Ist der Lift noch {geöffnet}?|Is de lift nog open?
+der Nebel|de mist|Im {Nebel} sieht man fast nichts.|In de mist zie je bijna niets.||Valse vriend: der Mist = de mest, of een vloek: Mist! = verdorie!
+die Sonne|de zon|Heute scheint endlich die {Sonne}.|Vandaag schijnt eindelijk de zon.
+kalt|koud|[Mir] ist {kalt}.|Ik heb het koud.|dat|Niet ich bin kalt: dat gaat over je karakter.
+frieren|het koud hebben|{Frierst} du auch so?|Heb jij het ook zo koud?
+wehtun|pijn doen|[Mir] tut das Knie weh.|Mijn knie doet pijn.|dat
+das Bein|het been|Er hat sich das {Bein} gebrochen.|Hij heeft zijn been gebroken.
+der Unfall|het ongeluk|Es gab [einen] {Unfall} auf der Piste.|Er was een ongeluk op de piste.|akk|Na es gibt (er is) komt altijd de 4e naamval.
+die Hilfe|de hulp|Wir brauchen {Hilfe}!|We hebben hulp nodig!
+die Pause|de pauze|Machen wir eine {Pause}?|Nemen we pauze?
+die Schokolade|de chocolade(melk)|Eine heiße {Schokolade} mit Sahne, bitte.|Een warme chocolademelk met slagroom, alstublieft.
+der Kaiserschmarrn|gescheurde zoete pannenkoek|Ich nehme [den] {Kaiserschmarrn}.|Ik neem de Kaiserschmarrn.|akk
+der Hunger|de honger|Ich habe total {Hunger}.|Ik heb enorme honger.
+bezahlen|betalen|Wir möchten bitte {bezahlen}.|We willen graag betalen.
+die Rechnung|de rekening|Können Sie uns [die] {Rechnung} bringen?|Kunt u ons de rekening brengen?|akk
+getrennt|apart|Zusammen oder {getrennt}?|Samen of apart?||Dit vraagt de ober als je gaat betalen.
+die Unterkunft|het verblijf|Unsere {Unterkunft} liegt im Dorf.|Ons verblijf ligt in het dorp.
+die Abfahrt|de afdaling, het vertrek|Das war die letzte {Abfahrt} für heute.|Dat was de laatste afdaling voor vandaag.
+oben|boven|Wir warten {oben} auf euch.|We wachten boven op jullie.
+unten|beneden|Bis gleich, wir sehen uns {unten}!|Tot zo, we zien elkaar beneden!
+der Muskelkater|de spierpijn|Ich habe [einen] furchtbaren {Muskelkater}.|Ik heb vreselijke spierpijn.|akk
+die Talstation|het dalstation|Wo ist [die] {Talstation}?|Waar is het dalstation?|gender
+geradeaus|rechtdoor|Fahr einfach {geradeaus}!|Ga gewoon rechtdoor!
+die Schlange|de rij, de slang|Die {Schlange} am Lift ist heute lang.|De rij bij de lift is lang vandaag.
+das Après-Ski|de après-ski|Nach [dem] {Après-Ski} war ich fertig.|Na de après-ski was ik kapot.|mit|fertig = klaar, maar ook: doodop.
+`
+};
+
+const RULES = {
+akk: ['Vierde naamval', 'Het lijdend voorwerp staat in de 4e naamval. Alleen mannelijk verandert: der → den, ein → einen, mein → meinen. Die en das blijven gelijk.'],
+mit: ['Voorzetsels met de 3e naamval', 'Na mit, bei, von, zu, aus, nach en seit komt altijd de 3e naamval: der/das → dem, die → der, meervoud → den. Ook: einem, einer, mir, dir.'],
+fuer: ['Voorzetsels met de 4e naamval', 'Na für, ohne, durch, gegen en um komt altijd de 4e naamval: der → den, die en das blijven gelijk. Ook: mich, dich, ihn.'],
+wo: ['Waar? Derde naamval', 'Na in, an en auf krijg je de 3e naamval als iets ergens ís: der/das → dem, die → der, meervoud → den. In dem wordt im.'],
+wohin: ['Waarheen? Vierde naamval', 'Na in, an en auf krijg je de 4e naamval als iets ergens naartoe gaat: der → den, die en das blijven gelijk. In das wordt ins.'],
+dat: ['Mir, dir, ihm', 'Aan of voor wie? Dat is de 3e naamval: mir, dir, ihm, ihr. Ook na helfen, gefallen en antworten, en in zinnen als mir ist kalt.'],
+pron: ['Mich, dich, ihn', 'Als lijdend voorwerp worden de voornaamwoorden: mich, dich, ihn, sie. Het Nederlandse je kan dus dich of dir zijn.'],
+aufakk: ['Vast voorzetsel auf', 'Bij warten auf, Lust auf, stolz auf en sich freuen auf hoort de 4e naamval: auf dich, auf einen Kaffee.'],
+refl: ['Wederkerend: mich, dich, sich', 'Net als in het Nederlands past het woordje zich aan: ich ... mich, du ... dich, er/sie ... sich.'],
+verb: ['Klinkerwissel bij du en er/sie', 'Sterke werkwoorden veranderen bij du en er/sie: e → i of ie (geben → gibst, lesen → liest), a → ä (fahren → fährst). Wissen en werden zijn onregelmatig: ich weiß, es wird.'],
+modal: ['Modale werkwoorden', 'Het enkelvoud heeft een eigen klinker en ich en er zijn gelijk zonder uitgang: ich/er kann, muss, darf, mag, will. Du krijgt -st: du kannst.'],
+sep: ['Scheidbare werkwoorden', 'Net als in het Nederlands: het voorvoegsel gaat naar het eind van de zin. Anrufen: ich rufe dich an, zoals ik bel je op.'],
+weil: ['Werkwoord achteraan', 'Na weil, dass en wenn staat het werkwoord achteraan, precies zoals na omdat, dat en als.'],
+perf: ['Voltooide tijd', 'Haben of sein + voltooid deelwoord, bijna als in het Nederlands. Zwak eindigt op -t (gestürzt), sterk op -en (gewonnen). Na be-, ver- en ge- komt er geen extra ge-.'],
+past: ['War en hatte', 'Voor was en had gebruik je ook in gesprekken de gewone verleden tijd: ich war, du warst, ich hatte, du hattest.'],
+gender: ['Der, die of das', 'Leer het lidwoord altijd mee. Het-woorden zijn meestal das. Woorden op -ung, -heit, -keit en -schaft zijn altijd die. Bij der en das hoort ein, bij die eine.'],
+zum: ['Zum en zur', 'Zu + dem wordt zum, zu + der wordt zur. Dus: zur Party (die), zum Bahnhof (der), zum Konzert (das).']
+};
+
+// Optie: ['+', Duits, Nederlands, reactie Duits, reactie Nederlands] of ['-', Duits, uitleg waarom niet]
+const DIALOGS = [
+{ id: 'party', th: 's', t: 'Op een feestje', who: 'Lena', s: 'Je staat op een verjaardag in Münster. Lena komt naast je staan.', steps: [
+ { de: 'Hallo! Wir kennen uns noch nicht, oder? Ich bin Lena.', nl: 'Hoi! Wij kennen elkaar nog niet, toch? Ik ben Lena.', ask: 'Stel je voor: zeg aangenaam en je naam (Jan).', o: [
+  ['+', 'Freut mich, ich bin Jan.', 'Aangenaam, ik ben Jan.', 'Freut mich auch, Jan!', 'Ook aangenaam, Jan!'],
+  ['+', 'Hallo Lena, ich heiße Jan.', 'Hoi Lena, ik heet Jan.', 'Schön, dich kennenzulernen!', 'Leuk je te leren kennen!'],
+  ['-', 'Wer geht es dir? Ich bin Jan.', 'Wer = wie. Hoe gaat het = Wie geht es dir?']] },
+ { de: 'Woher kommst du?', nl: 'Waar kom je vandaan?', ask: 'Zeg dat je uit Nederland komt.', o: [
+  ['+', 'Ich komme aus den Niederlanden.', 'Ik kom uit Nederland.', 'Ah, cool! Dein Deutsch ist gut.', 'Ah, leuk! Je Duits is goed.'],
+  ['-', 'Ich komme aus die Niederlande.', 'Na aus komt de 3e naamval. Meervoud wordt den: aus den Niederlanden.'],
+  ['-', 'Ich bekomme aus den Niederlanden.', 'Bekommen = krijgen. Komen = kommen.']] },
+ { de: 'Und woher kennst du Max?', nl: 'En waar ken je Max van?', ask: 'Zeg dat Max een vriend van je is.', o: [
+  ['+', 'Max ist ein Freund von mir.', 'Max is een vriend van mij.', 'Ach so! Ich arbeite mit ihm zusammen.', 'O, vandaar! Ik werk met hem samen.'],
+  ['+', 'Wir spielen zusammen Fußball.', 'We voetballen samen.', 'Stimmt, er spielt ja jeden Samstag!', 'Klopt, hij speelt immers elke zaterdag!'],
+  ['-', 'Max ist mein Freund.', 'Dit klinkt alsof Max je partner is. Zeg liever: ein Freund von mir.']] },
+ { de: 'Möchtest du etwas trinken?', nl: 'Wil je iets drinken?', ask: 'Bestel graag een biertje, of zeg dat je graag water wilt.', o: [
+  ['+', 'Ja gern, ich möchte ein Bier.', 'Ja graag, ik wil graag een biertje.', 'Kommt sofort!', 'Komt eraan!'],
+  ['+', 'Ein Wasser, bitte.', 'Een water, alsjeblieft.', 'Klar, ich hole dir eins.', 'Natuurlijk, ik haal er een voor je.'],
+  ['-', 'Ja, ich mag ein Bier trinken.', 'Mögen = leuk vinden. Graag willen = möchte.']] }],
+ end: ['Bis gleich, ich bin sofort wieder da!', 'Tot zo, ik ben zo terug!'] },
+
+{ id: 'treffen', th: 's', t: 'Een oude bekende', who: 'Tobias', s: 'In de trein kom je Tobias tegen, die je een tijd niet hebt gezien.', steps: [
+ { de: 'Hey, lange nicht gesehen! Wie geht es dir?', nl: 'Hé, lang niet gezien! Hoe gaat het met je?', ask: 'Zeg dat het goed gaat en vraag hoe het met hem gaat.', o: [
+  ['+', 'Mir geht es gut, danke. Und dir?', 'Met mij gaat het goed, dank je. En met jou?', 'Auch gut! Ein bisschen müde.', 'Ook goed! Een beetje moe.'],
+  ['+', 'Sehr gut, danke! Wie geht es dir?', 'Heel goed, dank je! Hoe gaat het met jou?', 'Ganz gut, danke!', 'Best goed, dank je!'],
+  ['-', 'Ich gehe gut. Und du?', 'Letterlijk: ik loop goed. Het is mir geht es gut, met de 3e naamval.']] },
+ { de: 'Was machst du gerade so?', nl: 'Wat doe je tegenwoordig zoal?', ask: 'Vertel dat je studeert of dat je binnenkort verhuist.', o: [
+  ['+', 'Ich studiere noch.', 'Ik studeer nog.', 'Ah, spannend! Und macht es Spaß?', 'Ah, boeiend! En is het leuk?'],
+  ['+', 'Ich ziehe bald um.', 'Ik verhuis binnenkort.', 'Echt? Dann hast du viel zu tun!', 'Echt? Dan heb je veel te doen!'],
+  ['-', 'Ich umziehe bald.', 'Umziehen is scheidbaar: ich ziehe bald um.']] },
+ { de: 'Wohnst du noch bei deinen Eltern?', nl: 'Woon je nog bij je ouders?', ask: 'Zeg dat je alleen woont, of dat je bij een vriend woont.', o: [
+  ['+', 'Nein, ich wohne jetzt allein.', 'Nee, ik woon nu alleen.', 'Schön! Und gefällt es dir?', 'Fijn! En bevalt het je?'],
+  ['+', 'Nein, ich wohne bei einem Freund.', 'Nee, ik woon bij een vriend.', 'Cool, das ist bestimmt lustig.', 'Leuk, dat is vast gezellig.'],
+  ['-', 'Nein, ich wohne bei einen Freund.', 'Na bei komt de 3e naamval: bei einem Freund.']] },
+ { de: 'Wir müssen uns mal wieder treffen!', nl: 'We moeten weer eens afspreken!', ask: 'Vraag of hij in het weekend tijd heeft.', o: [
+  ['+', 'Gern! Hast du am Wochenende Zeit?', 'Graag! Heb je in het weekend tijd?', 'Ja, am Samstag passt es gut.', 'Ja, zaterdag komt goed uit.'],
+  ['-', 'Gern! Hast du im Wochenende Zeit?', 'In het weekend = am Wochenende.'],
+  ['-', 'Gern! Wenn hast du Zeit?', 'In een vraag is wanneer wann: Wann hast du Zeit?']] }],
+ end: ['Super, ich schreibe dir! Bis bald!', 'Top, ik stuur je een bericht! Tot gauw!'] },
+
+{ id: 'smalltalk', th: 's', t: 'Praatje met de buurvrouw', who: 'Frau Weber', s: 'Je bent net verhuisd en komt je buurvrouw tegen. Je kent haar niet, dus je zegt Sie.', steps: [
+ { de: 'Guten Tag! Sind Sie der neue Nachbar?', nl: 'Goedendag! Bent u de nieuwe buurman?', ask: 'Zeg ja, en dat je sinds een week hier woont.', o: [
+  ['+', 'Ja, ich wohne seit einer Woche hier.', 'Ja, ik woon hier sinds een week.', 'Herzlich willkommen!', 'Hartelijk welkom!'],
+  ['-', 'Ja, ich wohne seit eine Woche hier.', 'Na seit komt de 3e naamval: seit einer Woche.'],
+  ['-', 'Ja, ich wohne für eine Woche hier.', 'Dit betekent: ik woon hier (maar) een week lang. Sinds = seit.']] },
+ { de: 'Und wie gefällt Ihnen die Wohnung?', nl: 'En hoe bevalt het appartement u?', ask: 'Zeg dat het je heel goed bevalt.', o: [
+  ['+', 'Sie gefällt mir sehr gut.', 'Het bevalt me heel goed.', 'Das freut mich!', 'Dat doet me plezier!'],
+  ['-', 'Sie gefällt mich sehr gut.', 'Na gefallen komt de 3e naamval: mir.'],
+  ['-', 'Ich gefalle die Wohnung.', 'Dit draait het om: het appartement vindt jou leuk. Zeg: Sie gefällt mir.']] },
+ { de: 'Schönes Wetter heute, nicht wahr?', nl: 'Mooi weer vandaag, niet waar?', ask: 'Beaam het en zeg dat eindelijk de zon schijnt.', o: [
+  ['+', 'Ja, endlich scheint die Sonne!', 'Ja, eindelijk schijnt de zon!', 'Das wurde auch Zeit!', 'Dat werd ook tijd!'],
+  ['+', 'Stimmt, es ist wirklich schön.', 'Klopt, het is echt mooi.', 'Hoffentlich bleibt es so.', 'Hopelijk blijft het zo.'],
+  ['-', 'Ja, endlich die Sonne scheint!', 'Het werkwoord staat op de tweede plek, net als in het Nederlands: endlich scheint die Sonne.']] },
+ { de: 'Wenn Sie Hilfe brauchen, klingeln Sie einfach!', nl: 'Als u hulp nodig heeft, belt u gewoon aan!', ask: 'Bedank haar: dat is heel aardig van u.', o: [
+  ['+', 'Danke, das ist sehr nett von Ihnen!', 'Dank u, dat is heel aardig van u!', 'Aber gern!', 'Graag gedaan!'],
+  ['-', 'Danke, das ist sehr nett von dir!', 'Dir is jij-vorm. Bij Sie hoort Ihnen.'],
+  ['-', 'Danke, das ist sehr artig von Ihnen!', 'Artig = braaf. Aardig = nett.']] }],
+ end: ['Einen schönen Tag noch!', 'Nog een fijne dag!'] },
+
+{ id: 'gaming', th: 'g', t: 'Samen gamen', who: 'Jonas', s: 'Jonas zit in de voicechat en vraagt of je meedoet.', steps: [
+ { de: 'Hey! Machst du heute Abend mit?', nl: 'Hé! Doe je vanavond mee?', ask: 'Zeg dat je meedoet, of dat je pas om negen uur kunt.', o: [
+  ['+', 'Ja klar, ich mache mit!', 'Ja natuurlijk, ik doe mee!', 'Super, dann sind wir komplett.', 'Top, dan zijn we compleet.'],
+  ['+', 'Ja, aber ich kann erst um neun.', 'Ja, maar ik kan pas om negen uur.', 'Kein Problem, wir warten auf dich.', 'Geen probleem, we wachten op je.'],
+  ['-', 'Ja klar, ich mitmache!', 'Mitmachen is scheidbaar: ich mache mit.']] },
+ { de: 'Der Gegner heute ist echt stark.', nl: 'De tegenstander is vandaag echt sterk.', ask: 'Zeg dat jullie een goede tactiek nodig hebben.', o: [
+  ['+', 'Dann brauchen wir eine gute Taktik.', 'Dan hebben we een goede tactiek nodig.', 'Genau. Wir greifen früh an.', 'Precies. We vallen vroeg aan.'],
+  ['+', 'Egal, wir gewinnen trotzdem!', 'Maakt niet uit, we winnen toch!', 'Haha, das ist die richtige Einstellung!', 'Haha, dat is de juiste instelling!'],
+  ['-', 'Dann müssen wir eine gute Taktik.', 'Müssen kan niet zonder tweede werkwoord. Nodig hebben = brauchen.']] },
+ { de: 'Mist, wir haben den Turm verloren!', nl: 'Verdorie, we zijn de toren kwijt!', ask: 'Zeg dat het jouw fout was, of dat het niet uitmaakt.', o: [
+  ['+', 'Tut mir leid, das war mein Fehler.', 'Sorry, dat was mijn fout.', 'Alles gut, passiert.', 'Geeft niet, kan gebeuren.'],
+  ['+', 'Macht nichts, wir schaffen das!', 'Geeft niet, het lukt ons wel!', 'Okay, weiter geht’s!', 'Oké, we gaan door!'],
+  ['-', 'Tut mich leid, das war mein Fehler.', 'Het is tut mir leid, met de 3e naamval.']] },
+ { de: 'Gewonnen! Noch eine Runde?', nl: 'Gewonnen! Nog een potje?', ask: 'Zeg graag, of dat je helaas morgen vroeg op moet.', o: [
+  ['+', 'Gern, eine Runde noch!', 'Graag, nog één potje!', 'Perfekt, ich starte.', 'Perfect, ik start.'],
+  ['+', 'Leider muss ich morgen früh aufstehen.', 'Helaas moet ik morgen vroeg opstaan.', 'Schade! Dann bis morgen.', 'Jammer! Dan tot morgen.'],
+  ['-', 'Leider ich muss morgen früh aufstehen.', 'Het werkwoord staat op de tweede plek: Leider muss ich ...']] }],
+ end: ['Gut gespielt heute!', 'Goed gespeeld vandaag!'] },
+
+{ id: 'hobbys', th: 'g', t: 'Praten over hobby’s', who: 'Mia', s: 'Je zit met Mia in een café en jullie leren elkaar kennen.', steps: [
+ { de: 'Was machst du gern in deiner Freizeit?', nl: 'Wat doe je graag in je vrije tijd?', ask: 'Zeg dat je graag gamet, of dat je graag kookt.', o: [
+  ['+', 'Ich spiele gern Computerspiele.', 'Ik speel graag computerspellen.', 'Oh, was spielst du am liebsten?', 'O, wat speel je het liefst?'],
+  ['+', 'Ich koche gern.', 'Ik kook graag.', 'Toll, dann musst du mal für mich kochen!', 'Leuk, dan moet je eens voor mij koken!'],
+  ['-', 'Ich mag gern spiele Computerspiele.', 'Graag doen = werkwoord + gern: ich spiele gern ...']] },
+ { de: 'Ich lese viel. Liest du auch gern?', nl: 'Ik lees veel. Lees jij ook graag?', ask: 'Zeg ja, een goed boek, of nee, je kijkt liever series.', o: [
+  ['+', 'Ja, ich lese gerade ein gutes Buch.', 'Ja, ik lees net een goed boek.', 'Schön! Du musst mir den Titel schicken.', 'Leuk! Je moet me de titel sturen.'],
+  ['+', 'Nein, ich schaue lieber Serien.', 'Nee, ik kijk liever series.', 'Ich auch, wenn ich müde bin.', 'Ik ook, als ik moe ben.'],
+  ['-', 'Ja, ich liest auch gern.', 'De klinkerwissel is alleen bij du en er/sie. Ich lese, du liest.']] },
+ { de: 'Hast du Lust, am Freitag ins Kino zu gehen?', nl: 'Heb je zin om vrijdag naar de bioscoop te gaan?', ask: 'Zeg dat het goed klinkt en vraag wanneer de film begint.', o: [
+  ['+', 'Klingt gut! Wann fängt der Film an?', 'Klinkt goed! Wanneer begint de film?', 'Um acht Uhr.', 'Om acht uur.'],
+  ['-', 'Klingt gut! Wenn fängt der Film an?', 'In een vraag is wanneer wann, niet wenn.'],
+  ['-', 'Klingt gut! Wann anfängt der Film?', 'Anfangen is scheidbaar: Wann fängt der Film an?']] },
+ { de: 'Wo treffen wir uns?', nl: 'Waar spreken we af?', ask: 'Zeg dat je haar ophaalt, of stel voor: voor de bioscoop.', o: [
+  ['+', 'Ich hole dich um sieben ab.', 'Ik haal je om zeven uur op.', 'Oh, wie nett!', 'O, wat aardig!'],
+  ['+', 'Vor dem Kino, okay?', 'Voor de bioscoop, oké?', 'Ja, das passt.', 'Ja, dat is goed.'],
+  ['-', 'Vor das Kino, okay?', 'Waar? Dan 3e naamval: vor dem Kino.']] }],
+ end: ['Ich freue mich auf Freitag!', 'Ik heb zin in vrijdag!'] },
+
+{ id: 'anruf', th: 'g', t: 'Belletje van een vriend', who: 'Felix', s: 'Felix belt. Hij wil iets leuks doen dit weekend.', steps: [
+ { de: 'Hallo! Störe ich dich gerade?', nl: 'Hoi! Stoor ik je?', ask: 'Zeg nee, je hebt tijd. Of: ik bel je zo terug.', o: [
+  ['+', 'Nein, ich habe Zeit.', 'Nee, ik heb tijd.', 'Super! Ich habe eine Idee.', 'Top! Ik heb een idee.'],
+  ['+', 'Ich rufe dich gleich zurück.', 'Ik bel je zo terug.', 'Es dauert nur eine Minute!', 'Het duurt maar een minuut!'],
+  ['-', 'Ich belle dich gleich zurück.', 'Bellen = blaffen! Opbellen = anrufen, terugbellen = zurückrufen.']] },
+ { de: 'Wollen wir am Samstag wandern gehen?', nl: 'Zullen we zaterdag gaan wandelen?', ask: 'Zeg graag, als het niet regent. Of dat je helaas niet kunt.', o: [
+  ['+', 'Gern, wenn es nicht regnet.', 'Graag, als het niet regent.', 'Das Wetter soll gut werden.', 'Het weer schijnt goed te worden.'],
+  ['+', 'Am Samstag kann ich leider nicht.', 'Zaterdag kan ik helaas niet.', 'Schade. Und am Sonntag?', 'Jammer. En zondag?'],
+  ['-', 'Gern, wenn es regnet nicht.', 'Na wenn staat het werkwoord achteraan: wenn es nicht regnet.']] },
+ { de: 'Soll ich noch jemanden einladen?', nl: 'Zal ik nog iemand uitnodigen?', ask: 'Stel voor om Mia te vragen. (fragen + 4e naamval)', o: [
+  ['+', 'Ja, frag doch Mia!', 'Ja, vraag Mia anders!', 'Gute Idee, ich schreibe ihr.', 'Goed idee, ik stuur haar een bericht.'],
+  ['+', 'Du kannst Mia fragen.', 'Je kunt Mia vragen.', 'Stimmt, sie wandert auch gern.', 'Klopt, zij wandelt ook graag.'],
+  ['-', 'Ja, frag doch zu Mia!', 'Fragen heeft geen voorzetsel nodig: frag Mia.']] },
+ { de: 'Wie kommen wir dorthin?', nl: 'Hoe komen we daar?', ask: 'Stel de trein voor, of de auto.', o: [
+  ['+', 'Wir können mit dem Zug fahren.', 'We kunnen met de trein gaan.', 'Gut, das ist entspannter.', 'Goed, dat is relaxter.'],
+  ['+', 'Am besten mit dem Auto.', 'Het beste met de auto.', 'Okay, ich fahre!', 'Oké, ik rij!'],
+  ['-', 'Wir können mit den Zug fahren.', 'Na mit komt de 3e naamval: mit dem Zug.']] }],
+ end: ['Alles klar, bis Samstag! Tschüss!', 'Prima, tot zaterdag! Doei!'] },
+
+{ id: 'verleih', th: 'k', t: 'Ski’s huren', who: 'Verleih', s: 'Je staat in de skiverhuur. De medewerker helpt je.', steps: [
+ { de: 'Grüß Gott! Was kann ich für Sie tun?', nl: 'Goedendag! Wat kan ik voor u doen?', ask: 'Zeg dat je graag ski’s en skischoenen wilt huren.', o: [
+  ['+', 'Ich möchte Skier und Skischuhe ausleihen.', 'Ik wil graag ski’s en skischoenen huren.', 'Gern! Für wie viele Tage?', 'Graag! Voor hoeveel dagen?'],
+  ['-', 'Ich möchte Skier und Skischuhe verleihen.', 'Verleihen = zelf uitlenen of verhuren. Huren = ausleihen.'],
+  ['-', 'Ich mag Skier und Skischuhe ausleihen.', 'Mögen = leuk vinden. Graag willen = möchte.']] },
+ { de: 'Fahren Sie schon lange Ski?', nl: 'Skiet u al lang?', ask: 'Zeg dat je nog beginner bent, of dat je al drie jaar skiet.', o: [
+  ['+', 'Nein, ich bin noch Anfänger.', 'Nee, ik ben nog een beginner.', 'Dann nehmen wir kürzere Skier.', 'Dan nemen we kortere ski’s.'],
+  ['+', 'Ja, seit drei Jahren.', 'Ja, sinds drie jaar.', 'Sehr gut, dann passen diese hier.', 'Heel goed, dan passen deze.'],
+  ['-', 'Ja, seit drei Jahre.', 'Na seit komt de 3e naamval, meervoud krijgt -n: seit drei Jahren.']] },
+ { de: 'Wie passen die Schuhe?', nl: 'Hoe passen de schoenen?', ask: 'Zeg dat ze te krap zijn, of dat ze goed passen.', o: [
+  ['+', 'Sie sind ein bisschen zu eng.', 'Ze zijn een beetje te krap.', 'Kein Problem, ich hole eine Nummer größer.', 'Geen probleem, ik haal een maat groter.'],
+  ['+', 'Sie passen gut, danke.', 'Ze passen goed, dank u.', 'Prima!', 'Prima!'],
+  ['-', 'Sie sind ein bisschen zu enge.', 'Na sein krijgt het bijvoeglijk naamwoord geen uitgang: zu eng.']] },
+ { de: 'Brauchen Sie auch einen Helm?', nl: 'Heeft u ook een helm nodig?', ask: 'Zeg ja, graag een helm. Of dat je al een helm hebt.', o: [
+  ['+', 'Ja, einen Helm brauche ich auch.', 'Ja, een helm heb ik ook nodig.', 'Den bekommen Sie gleich dazu.', 'Die krijgt u er zo bij.'],
+  ['+', 'Nein, ich habe schon einen Helm.', 'Nee, ik heb al een helm.', 'Sehr gut, Sicherheit ist wichtig.', 'Heel goed, veiligheid is belangrijk.'],
+  ['-', 'Nein, ich habe schon ein Helm.', 'Der Helm is lijdend voorwerp: einen Helm.']] }],
+ end: ['Viel Spaß auf der Piste!', 'Veel plezier op de piste!'] },
+
+{ id: 'lift', th: 'k', t: 'In de stoeltjeslift', who: 'Anna', s: 'Je zit in de lift naast Anna. Tijd voor een praatje.', steps: [
+ { de: 'Tolles Wetter heute, oder?', nl: 'Geweldig weer vandaag, toch?', ask: 'Beaam het, en zeg dat het gisteren mistig was of dat je het koud hebt.', o: [
+  ['+', 'Ja, gestern war viel Nebel.', 'Ja, gisteren was er veel mist.', 'Stimmt, man konnte nichts sehen!', 'Klopt, je kon niets zien!'],
+  ['+', 'Ja, aber mir ist kalt.', 'Ja, maar ik heb het koud.', 'Oben scheint die Sonne, da ist es wärmer.', 'Boven schijnt de zon, daar is het warmer.'],
+  ['-', 'Ja, aber ich bin kalt.', 'Ich bin kalt gaat over je karakter. Zeg: mir ist kalt.']] },
+ { de: 'Bist du zum ersten Mal hier?', nl: 'Ben je hier voor het eerst?', ask: 'Zeg ja, en dat het je heel goed bevalt.', o: [
+  ['+', 'Ja, und es gefällt mir sehr.', 'Ja, en ik vind het heel leuk.', 'Das glaube ich, die Berge sind super.', 'Dat geloof ik, de bergen zijn geweldig.'],
+  ['+', 'Nein, ich war letztes Jahr auch hier.', 'Nee, ik was hier vorig jaar ook.', 'Dann kennst du ja alle Pisten!', 'Dan ken je alle pistes al!'],
+  ['-', 'Ja, und ich gefalle es sehr.', 'Het bevalt mij = es gefällt mir.']] },
+ { de: 'Welche Piste fährst du am liebsten?', nl: 'Welke piste doe je het liefst?', ask: 'Zeg de blauwe, omdat je nog beginner bent. Of de rode.', o: [
+  ['+', 'Die blaue, weil ich noch Anfänger bin.', 'De blauwe, omdat ik nog beginner ben.', 'Die hier ist breit und nicht steil.', 'Deze is breed en niet steil.'],
+  ['+', 'Am liebsten fahre ich die rote.', 'Het liefst doe ik de rode.', 'Dann nimm die Nummer sieben!', 'Neem dan nummer zeven!'],
+  ['-', 'Die blaue, weil ich bin noch Anfänger.', 'Na weil staat het werkwoord achteraan: weil ich noch Anfänger bin.']] },
+ { de: 'Wollen wir zusammen fahren?', nl: 'Zullen we samen skiën?', ask: 'Zeg graag, maar langzaam. Of dat je op je vrienden wacht.', o: [
+  ['+', 'Gern, aber bitte langsam!', 'Graag, maar alsjeblieft langzaam!', 'Keine Sorge, ich warte auf dich.', 'Geen zorgen, ik wacht op je.'],
+  ['+', 'Leider warte ich auf meine Freunde.', 'Helaas wacht ik op mijn vrienden.', 'Kein Problem, vielleicht später!', 'Geen probleem, misschien later!'],
+  ['-', 'Leider warte ich auf meinen Freunden.', 'Warten auf + 4e naamval: auf meine Freunde.']] }],
+ end: ['Achtung, wir sind gleich oben!', 'Let op, we zijn zo boven!'] },
+
+{ id: 'huette', th: 'k', t: 'Lunch in de berghut', who: 'Kellner', s: 'Pauze! Je schuift aan in de hut en de ober komt langs.', steps: [
+ { de: 'Servus! Was darf es sein?', nl: 'Hallo! Wat mag het zijn?', ask: 'Bestel de Kaiserschmarrn en een warme chocolademelk, of alleen een soep.', o: [
+  ['+', 'Ich nehme den Kaiserschmarrn und eine heiße Schokolade.', 'Ik neem de Kaiserschmarrn en een warme chocolademelk.', 'Gute Wahl!', 'Goede keuze!'],
+  ['+', 'Nur eine Suppe, bitte.', 'Alleen een soep, alstublieft.', 'Gern, die Gulaschsuppe ist heute sehr gut.', 'Graag, de goulashsoep is vandaag heel goed.'],
+  ['-', 'Ich nehme der Kaiserschmarrn, bitte.', 'Lijdend voorwerp, dus der wordt den: den Kaiserschmarrn.']] },
+ { de: 'Mit Sahne?', nl: 'Met slagroom?', ask: 'Zeg ja graag, of nee dank u.', o: [
+  ['+', 'Ja, gern!', 'Ja, graag!', 'Kommt sofort.', 'Komt eraan.'],
+  ['+', 'Nein danke, ohne Sahne.', 'Nee dank u, zonder slagroom.', 'Alles klar.', 'Prima.'],
+  ['-', 'Danke!', 'Pas op: alleen danke klinkt hier als nee bedankt. Wil je het wel, zeg dan ja, gern of bitte.']] },
+ { de: 'So, hat es geschmeckt?', nl: 'Zo, heeft het gesmaakt?', ask: 'Zeg dat het heerlijk was en vraag om de rekening.', o: [
+  ['+', 'Ja, sehr lecker! Wir möchten bitte bezahlen.', 'Ja, heel lekker! We willen graag betalen.', 'Gern.', 'Graag.'],
+  ['+', 'Es war super! Die Rechnung, bitte.', 'Het was geweldig! De rekening, alstublieft.', 'Kommt sofort.', 'Komt eraan.'],
+  ['-', 'Ja, sehr lecker! Wir möchten bitte rechnen.', 'Rechnen = rekenen. Betalen = bezahlen.']] },
+ { de: 'Zusammen oder getrennt?', nl: 'Samen of apart?', ask: 'Zeg samen of apart, en alstublieft.', o: [
+  ['+', 'Zusammen, bitte.', 'Samen, alstublieft.', 'Das macht 24 Euro.', 'Dat is dan 24 euro.'],
+  ['+', 'Getrennt, bitte.', 'Apart, alstublieft.', 'Gut, dann fangen wir hier an.', 'Goed, dan beginnen we hier.'],
+  ['-', 'Gesamt, bitte.', 'Gesamt = totaal. Samen betalen = zusammen.']] }],
+ end: ['Danke und einen schönen Skitag!', 'Bedankt en een fijne skidag!'] }
+];
+
+const CARDS = Object.entries(RAW).flatMap(([th, txt]) => txt.trim().split('\n').map(l => {
+  const [de, nl, raw, tr, tag, tip] = l.split('|');
+  const strip = raw.replace(/[{}\[\]]/g, '');
+  const w = (raw.match(/\{(.+?)\}/) || raw.match(/\[(.+?)\]/))[1];
+  const g = tag ? raw.match(/\[(.+?)\]/)[1] : null;
+  return { id: de, th, de, nl, raw, s: strip, tr, tag: tag || null, tip: tip || null, w, g };
+}));
+
+'use strict';
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
+
+/* ---------- Opslag ---------- */
+const KEY = 'bijna-duits-v1';
+const fresh = () => ({ v: 1, cards: {}, days: {}, dlg: {}, g: {}, set: { goal: 15, themes: ['b', 's', 'g', 'k'], rate: 0.9, sound: true } });
+let S = fresh(), canSave = true;
+try { const j = localStorage.getItem(KEY); if (j) S = merge(JSON.parse(j)); } catch (e) { canSave = false; }
+function merge(o) { const f = fresh(); return { ...f, ...o, set: { ...f.set, ...(o.set || {}) } }; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } }
+
+/* ---------- Dagen ---------- */
+const dayNum = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+const day = n => S.days[n] || { sec: 0, n: 0, ok: 0, nw: 0 };
+function log(f) { const n = dayNum(), d = { ...day(n) }; f(d); S.days[n] = d; }
+const KEEP = 300; // vijf minuten houdt de reeks in leven
+function streak() {
+  let n = dayNum(), c = 0, lastSkip = null;
+  if (day(n).sec >= KEEP) c++;
+  for (n--; ; n--) {
+    if (day(n).sec >= KEEP) { c++; continue; }
+    // Een gemiste dag mag, hooguit een keer per zeven dagen.
+    if (day(n - 1).sec >= KEEP && (lastSkip === null || lastSkip - n >= 7)) { lastSkip = n; continue; }
+    return c;
+  }
+}
+
+/* ---------- FSRS-5 ---------- */
+const W = [0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315, 2.9898, 0.51655, 0.6621];
+const F = 19 / 81, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const recall = (t, s) => Math.pow(1 + F * t / (s || 0.01), -0.5);
+const d0 = g => W[4] - Math.exp(W[5] * (g - 1)) + 1;
+function fsrs(c, g, today) { // g: 1 fout, 2 moeilijk, 3 goed, 4 makkelijk
+  let s, d;
+  if (!c || !c.s) { s = W[g - 1]; d = clamp(d0(g), 1, 10); }
+  else {
+    const t = today - c.last, r = recall(t, c.s);
+    if (t === 0) s = c.s * Math.exp(W[17] * (g - 3 + W[18]));
+    else if (g === 1) s = Math.min(c.s, W[11] * Math.pow(c.d, -W[12]) * (Math.pow(c.s + 1, W[13]) - 1) * Math.exp(W[14] * (1 - r)));
+    else s = c.s * (1 + Math.exp(W[8]) * (11 - c.d) * Math.pow(c.s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1) * (g === 2 ? W[15] : 1) * (g === 4 ? W[16] : 1));
+    const nd = c.d - W[6] * (g - 3) * (10 - c.d) / 9;
+    d = clamp(W[7] * d0(4) + (1 - W[7]) * nd, 1, 10);
+  }
+  s = clamp(s, 0.01, 36500);
+  const ivl = g === 1 ? 1 : clamp(Math.round(s), 1, 365);
+  return { s, d, last: today, due: today + ivl, n: (c ? c.n : 0) + 1, bad: ((c && c.bad) || 0) + (g === 1 ? 1 : 0) };
+}
+
+/* ---------- Spraak (stem van de telefoon) ---------- */
+let voices = [];
+const loadVoices = () => { try { voices = speechSynthesis.getVoices().filter(v => /^de/i.test(v.lang)); } catch (e) {} };
+loadVoices();
+try { speechSynthesis.addEventListener('voiceschanged', () => { loadVoices(); if (view === 'inst') render(); }); } catch (e) {}
+const hasVoice = () => voices.length > 0;
+function voice() {
+  return voices.find(v => v.voiceURI === S.set.voice)
+    || voices.find(v => v.localService && /de[-_]DE/i.test(v.lang)) || voices.find(v => /de[-_]DE/i.test(v.lang)) || voices[0];
+}
+function say(t, slow) {
+  if (!hasVoice()) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t), v = voice();
+    if (v) u.voice = v;
+    u.lang = 'de-DE'; u.rate = slow ? 0.6 : S.set.rate;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+const auto = t => S.set.sound && say(t);
+
+/* ---------- Antwoorden nakijken ---------- */
+const norm = t => t.toLowerCase().replace(/[’'`]/g, '').replace(/[^a-zäöüß0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+const fold = t => norm(t).replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue');
+const flat = t => norm(t).replace(/ß/g, 'ss').replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u');
+function lev(a, b) {
+  let p = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const q = [i];
+    for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1]));
+    p = q;
+  }
+  return p[b.length];
+}
+const ALT = { ins: 'in das', zur: 'zu der' };
+function check(inp, want, strict) { // 3 goed, 2 bijna, 1 fout
+  const a = fold(inp), b = fold(want);
+  if (!a) return 1;
+  if (a === b || a === ALT[b]) return 3;
+  if (flat(inp) === flat(want)) return 2;
+  if (!strict && b.length >= 5 && lev(a, b) <= (b.length > 25 ? 2 : 1)) return 2;
+  return 1;
+}
+
+/* ---------- Weergave ---------- */
+const art = t => { const m = t.match(/^(der|die|das) (.+)$/); return m ? `<span class="${m[1]}">${m[1]}</span> ${esc(m[2])}` : esc(t); };
+const mark = (raw, which) => { // which: w of g = gat, anders alles tonen
+  let t = esc(raw);
+  const gap = '<span class="gap"></span>';
+  if (which === 'w') return t.replace(/\{.+?\}/, gap).replace(/[\[\]]/g, '');
+  if (which === 'g') return t.replace(/\[.+?\]/, gap).replace(/[{}]/g, '');
+  return t.replace(/\{(.+?)\}/, '<b>$1</b>').replace(/\[(.+?)\]/, '<b>$1</b>');
+};
+const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+const spk = t => hasVoice() ? `<button class="spk" data-say="${esc(t)}" aria-label="Luister">${ICON}</button>` : '';
+const KEYS = '<div class="keys">' + ['ä', 'ö', 'ü', 'ß'].map(k => `<button type="button" data-key="${k}">${k}</button>`).join('') + '</div>';
+const field = ph => `<input id="inp" type="text" lang="de" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="${ph}" placeholder="${ph}">${KEYS}`;
+
+let view = 'nu', ses = null, dlg = null, toast = '';
+const NAV = [['nu', 'Vandaag'], ['dia', 'Dialogen'], ['stat', 'Voortgang'], ['inst', 'Instellingen']];
+
+function render() {
+  const f = { nu: home, dia: dialogs, stat: stats, inst: settings }[view];
+  document.body.className = '';
+  app.innerHTML = f();
+  $('#nav').innerHTML = NAV.map(([k, t]) => `<button data-go="${k}" ${k === view ? 'aria-current="page"' : ''}>${t}</button>`).join('');
+  scrollTo(0, 0);
+}
+const active = () => CARDS.filter(c => S.set.themes.includes(c.th));
+const dueCards = () => { const n = dayNum(); return active().filter(c => S.cards[c.id] && S.cards[c.id].due <= n); };
+const newCards = () => { // wissel de thema's af
+  const q = S.set.themes.map(t => CARDS.filter(c => c.th === t && !S.cards[c.id])), out = [];
+  for (let i = 0; q.some(x => x.length > i); i++) q.forEach(x => x[i] && out.push(x[i]));
+  return out;
+};
+const nextDialog = () => DIALOGS.filter(d => S.set.themes.includes(d.th)).sort((a, b) => (S.dlg[a.id] || 0) - (S.dlg[b.id] || 0))[0];
+
+function home() {
+  const t = day(dayNum()), min = Math.floor(t.sec / 60), goal = S.set.goal, st = streak(), p = clamp(t.sec / (goal * 60), 0, 1), due = dueCards().length, d = nextDialog();
+  const C = 2 * Math.PI * 52, left = Math.ceil((KEEP - t.sec) / 60);
+  const msg = p >= 1 ? 'Dagdoel gehaald' : t.sec >= KEEP ? 'Je reeks is veilig voor vandaag' : `Nog ${left} ${left === 1 ? 'minuut' : 'minuten'} voor je reeks`;
+  const btn = (m, a, b) => `<button class="len" data-start="${m}"><b>${m}</b><span>min</span><em>${a}</em></button>`;
+  return `<header class="top"><h1>Bijna Duits</h1></header>
+  <section class="today">
+    <div class="ring" role="img" aria-label="${min} van ${goal} minuten"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="on" cx="60" cy="60" r="52" stroke-dasharray="${C * p} ${C}"/></svg><div><b>${min}</b><span>van ${goal} min</span></div></div>
+    <div><p class="big">${st} ${st === 1 ? 'dag' : 'dagen'} op rij</p><p class="mut">${msg}</p></div>
+  </section>
+  <h2>Hoeveel tijd heb je?</h2>
+  <div class="lens">${btn(5, 'kort')}${btn(15, 'gewoon')}${btn(30, 'lang')}</div>
+  <p class="mut">${due ? `${due} ${due === 1 ? 'woord' : 'woorden'} om te herhalen` : 'Niets om te herhalen'}, nog ${newCards().length} nieuwe.</p>
+  ${d ? `<h2>Gesprek voor vandaag</h2><button class="row" data-dlg="${d.id}"><b>${d.t}</b><span>${esc(d.s)}</span></button>` : ''}
+  ${canSave ? '' : '<p class="warn">Je voortgang wordt hier niet bewaard. Installeer de app op je beginscherm.</p>'}`;
+}
+
+/* ---------- Oefensessie ---------- */
+const NEWMAX = { 5: 4, 15: 12, 30: 20 };
+function start(m, extraNew) {
+  const n = dayNum(), due = dueCards().sort((a, b) => { // meest weggezakt eerst
+    const x = S.cards[a.id], y = S.cards[b.id]; return recall(n - x.last, x.s) - recall(n - y.last, y.s); });
+  const max = extraNew || (due.length > m * 4 ? 0 : NEWMAX[m]);
+  ses = { lim: m * 60, sec: 0, pos: 0, due, nw: newCards().slice(0, max), re: [], done: 0, ok: 0, learned: 0, bad: [] };
+  open_(); next();
+}
+function open_() { if (document.body.className === 'full') return; document.body.className = 'full'; $('#nav').innerHTML = ''; try { history.pushState({ s: 1 }, ''); } catch (e) {} }
+function next() {
+  const q = ses; q.pos++;
+  const over = q.sec >= q.lim, r = q.re.findIndex(x => x.at <= q.pos);
+  let it = null;
+  if (r >= 0) it = q.re.splice(r, 1)[0];
+  else if (!over && q.nw.length && (q.pos % 3 === 1 || !q.due.length)) it = { c: q.nw.shift(), type: 'intro' };
+  else if (!over && q.due.length) { const c = q.due.shift(); it = { c, type: pick(c), graded: true }; }
+  else if (q.re.length) { q.re.sort((a, b) => a.at - b.at); it = q.re.shift(); }
+  if (!it) return finish();
+  q.it = it; q.t0 = Date.now(); q.state = 'ask'; q.hint = false;
+  drawItem();
+}
+function pick(c) {
+  const n = S.cards[c.id] ? S.cards[c.id].n : 0, hasW = c.raw.includes('{');
+  const list = [hasW ? 'word' : 'gram', c.g ? 'gram' : 'rev', hasVoice() ? 'dict' : (hasW ? 'word' : 'gram'), 'rev'];
+  return n === 0 ? 'flash' : list[(n - 1) % 4];
+}
+const LABEL = { intro: 'Nieuw woord', flash: 'Wat betekent dit?', rev: 'Hoe zeg je dit in het Duits?', word: 'Vul het woord in', gram: 'Vul het juiste woordje of de juiste vorm in', dict: 'Typ wat je hoort' };
+function shell(body, foot, p) {
+  app.innerHTML = `<div class="ses"><div class="bar"><button class="x" data-quit aria-label="Stoppen">✕</button><div class="prog"><i style="width:${p * 100}%"></i></div></div><div class="body">${body}</div><div class="foot">${foot}</div></div>`;
+  scrollTo(0, 0);
+}
+function drawItem() {
+  const q = ses, { c, type } = q.it, p = clamp(q.sec / q.lim, 0, 1);
+  const lab = `<p class="lab">${LABEL[type]}</p>`;
+  const cardBack = `<div class="ans"><p class="sent" lang="de">${mark(c.raw)} ${spk(c.s)}</p><p class="mut">${esc(c.tr)}</p>${c.tip ? `<p class="tip">${esc(c.tip)}</p>` : ''}</div>`;
+  if (type === 'intro') {
+    shell(`${lab}<p class="word" lang="de">${art(c.de)} ${spk(c.de)}</p><p class="nl">${esc(c.nl)}</p>${cardBack}`, '<button class="pri" data-seen>Verder</button>', p);
+    auto(c.s); return;
+  }
+  if (type === 'flash' || type === 'rev') {
+    const f = type === 'flash' ? `<p class="word" lang="de">${art(c.de)} ${spk(c.de)}</p>` : `<p class="word">${esc(c.nl)}</p><p class="mut">${esc(c.tr)}</p>`;
+    if (q.state === 'ask') { shell(lab + f, '<button class="pri" data-show>Toon antwoord</button>', p); if (type === 'flash') auto(c.de); return; }
+    const b = type === 'flash' ? `<p class="nl">${esc(c.nl)}</p>` : `<p class="word" lang="de">${art(c.de)} ${spk(c.de)}</p>`;
+    const old = S.cards[c.id], iv = g => { const x = fsrs(old, g, dayNum()).due - dayNum(); return x === 1 ? 'morgen' : x + ' dagen'; };
+    const R = [[1, 'Fout'], [2, 'Lastig'], [3, 'Goed'], [4, 'Makkelijk']];
+    shell(lab + f + b + cardBack, `<div class="rate">${R.map(([g, t]) => `<button data-rate="${g}" class="r${g}">${t}${q.it.graded ? `<small>${iv(g)}</small>` : ''}</button>`).join('')}</div>`, p);
+    if (type === 'rev') auto(c.s); return;
+  }
+  let top;
+  if (type === 'dict') top = `<div class="listen"><button class="spk xl" data-say="${esc(c.s)}" aria-label="Luister">${ICON}</button><button class="sec" data-slow="${esc(c.s)}">Langzamer</button></div>`;
+  else {
+    const base = type === 'gram' && c.tag !== 'gender' && (/^(der|die|das) /.test(c.de) || ['verb', 'modal', 'perf'].includes(c.tag));
+    top = `<p class="sent xl" lang="de">${mark(c.raw, type === 'gram' ? 'g' : 'w')}</p><p class="mut">${esc(c.tr)}</p>${base ? `<p class="base" lang="de">${art(c.de)}</p>` : ''}`;
+  }
+  shell(lab + top + field(type === 'dict' ? 'De hele zin' : 'Je antwoord') + '<div id="fb"></div>',
+    `<div class="two"><button class="sec" data-hint>${type === 'dict' ? 'Toon vertaling' : 'Hint'}</button><button class="pri" data-check>Controleer</button></div>`, p);
+  $('#inp').focus({ preventScroll: true });
+  if (type === 'dict') say(c.s);
+}
+function want() { const { c, type } = ses.it; return type === 'dict' ? c.s : type === 'gram' ? c.g : c.w; }
+function doCheck() {
+  const q = ses; if (q.state !== 'ask') return;
+  const v = $('#inp').value, { c, type } = q.it;
+  if (!v.trim()) { $('#inp').focus(); return; }
+  let g = check(v, want(), type === 'gram'); const shown = g;
+  if (q.hint && g > 1) g = 2;
+  q.state = 'done'; q.g = g;
+  if (type === 'gram') { const s = S.g[c.tag] || { ok: 0, bad: 0 }; s[shown > 1 ? 'ok' : 'bad']++; S.g[c.tag] = s; }
+  showFb(shown, v);
+}
+function diff(v, w) { const a = fold(v).split(' '); return w.split(' ').map(x => { const i = a.indexOf(fold(x)); if (i >= 0) { a.splice(i, 1); return esc(x); } return `<b class="miss">${esc(x)}</b>`; }).join(' '); }
+function showFb(g, v) {
+  const { c, type } = ses.it, r = c.tag && RULES[c.tag];
+  const title = ['', 'Niet goed', 'Bijna, let op de spelling', 'Goed'][g];
+  const rule = g === 1 && r && type === 'gram' ? `<div class="rule"><b>${r[0]}</b><p>${esc(r[1])}</p></div>` : '';
+  const line = type === 'dict' ? diff(v, c.s) : mark(c.raw);
+  $('#inp').disabled = true; $('.keys').remove();
+  $('#fb').innerHTML = `<div class="fb g${g}" role="status"><b>${title}</b>${g < 3 ? `<p>Antwoord: <b lang="de">${esc(want())}</b></p>` : ''}<p class="sent" lang="de">${line} ${spk(c.s)}</p>${type === 'dict' ? `<p class="mut">${esc(c.tr)}</p>` : ''}</div>${rule}${g === 1 && c.tip ? `<p class="tip">${esc(c.tip)}</p>` : ''}`;
+  $('.foot').innerHTML = g === 1 ? '<div class="two"><button class="sec" data-override>Was toch goed</button><button class="pri" data-next>Verder</button></div>' : '<button class="pri" data-next>Verder</button>';
+  $('[data-next]').focus({ preventScroll: true });
+  if (type !== 'dict') auto(c.s);
+}
+function tick() { const s = clamp((Date.now() - ses.t0) / 1000, 0, 60); ses.sec += s; return s; }
+function commit(g) {
+  const q = ses, { c, graded } = q.it, s = tick();
+  log(d => { d.sec += s; d.n++; if (g > 1) d.ok++; });
+  q.done++; if (g > 1) q.ok++;
+  if (graded) S.cards[c.id] = fsrs(S.cards[c.id], g, dayNum());
+  if (g === 1) { if (!q.bad.includes(c.id)) q.bad.push(c.id); q.re.push({ c, type: q.it.type, at: q.pos + 4 }); }
+  else if (q.it.first) q.re.push({ c, type: c.raw.includes('{') ? 'word' : 'gram', at: q.pos + 5 });
+  save(); next();
+}
+function seen() {
+  const q = ses, c = q.it.c, s = tick();
+  log(d => { d.sec += s; d.nw++; }); q.learned++;
+  // Telt meteen als begonnen, ook als je nu stopt.
+  S.cards[c.id] = { s: 0, d: 0, last: dayNum(), due: dayNum(), n: 0, bad: 0 };
+  q.re.push({ c, type: 'flash', graded: true, first: true, at: q.pos + 3 });
+  save(); next();
+}
+function finish() {
+  const q = ses, pc = q.done ? Math.round(q.ok / q.done * 100) : 0, d = nextDialog(), more = newCards().length;
+  shell(`<p class="lab">Klaar</p><p class="word">${pc >= 80 ? 'Sehr gut!' : 'Gut gemacht!'}</p>
+    <div class="nums"><div><b>${Math.max(1, Math.round(q.sec / 60))}</b><span>min</span></div><div><b>${q.learned}</b><span>nieuw</span></div><div><b>${pc}%</b><span>goed</span></div></div>
+    ${q.bad.length ? `<h2>Nog even op letten</h2><ul class="list">${q.bad.slice(0, 6).map(id => `<li><span lang="de">${art(byId[id].de)}</span><span>${esc(byId[id].nl)}</span></li>`).join('')}</ul>` : ''}
+    ${d ? `<h2>Zin in een gesprek?</h2><button class="row" data-dlg="${d.id}"><b>${d.t}</b><span>${esc(d.s)}</span></button>` : ''}
+    ${more ? '<button class="sec wide" data-more>Nog 5 nieuwe woorden</button>' : ''}`, '<button class="pri" data-quit>Naar vandaag</button>', 1);
+  ses = null;
+}
+
+/* ---------- Dialogen ---------- */
+function dialogs() {
+  return `<header class="top"><h1>Dialogen</h1></header><p class="mut">Kies een antwoord, of typ het zelf. De ander reageert op wat je zegt.</p>` +
+    Object.keys(THEMES).filter(t => DIALOGS.some(d => d.th === t)).map(t => `<h2>${THEMES[t]}</h2>` + DIALOGS.filter(d => d.th === t).map(d =>
+      `<button class="row" data-dlg="${d.id}"><b>${d.t}</b><span>${esc(d.s)}</span>${S.dlg[d.id] ? `<em>${S.dlg[d.id]}× gedaan</em>` : ''}</button>`).join('')).join('');
+}
+function startDlg(id) {
+  const d = DIALOGS.find(x => x.id === id);
+  dlg = { d, i: 0, log: [], mode: (dlg && dlg.mode) || 'kies', wrong: 0, t0: Date.now(), miss: {} }; ses = null;
+  open_();
+  dlg.log.push({ who: 0, de: d.steps[0].de, nl: d.steps[0].nl }); shuffle(); drawDlg(); auto(d.steps[0].de);
+}
+function shuffle() { const s = dlg.d.steps[dlg.i]; dlg.opts = s.o.map((o, i) => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]); dlg.miss = {}; dlg.msg = ''; }
+function drawDlg() {
+  const { d, i, log: L, mode } = dlg, end = i >= d.steps.length, s = d.steps[i];
+  const bub = L.map((m, k) => `<div class="msg ${m.who ? 'me' : ''}"><p lang="de">${esc(m.de)} ${spk(m.de)}</p>${m.open ? `<p class="mut">${esc(m.nl)}</p>` : `<button class="link" data-tr="${k}">Vertaal</button>`}</div>`).join('');
+  let foot;
+  if (end) foot = `<p class="lab">${dlg.wrong ? `Klaar, met ${dlg.wrong} ${dlg.wrong === 1 ? 'misser' : 'missers'}` : 'Klaar, zonder fouten'}</p><div class="two"><button class="sec" data-dlg="${d.id}">Opnieuw</button><button class="pri" data-quit>Klaar</button></div>`;
+  else {
+    foot = `<div class="seg"><button data-mode="kies" aria-pressed="${mode === 'kies'}">Kiezen</button><button data-mode="typ" aria-pressed="${mode === 'typ'}">Typen</button></div><p class="ask">${esc(s.ask)}</p>`;
+    if (mode === 'kies') foot += dlg.opts.map(k => `<button class="opt ${dlg.miss[k] ? 'no' : ''}" data-opt="${k}" ${dlg.miss[k] ? 'disabled' : ''} lang="de">${esc(s.o[k][1])}${dlg.miss[k] ? `<small lang="nl">${esc(s.o[k][2])}</small>` : ''}</button>`).join('');
+    else foot += field('Typ in het Duits') + (dlg.msg || '') + `<div class="two"><button class="sec" data-help>Voorbeeld</button><button class="pri" data-send>Zeg het</button></div>`;
+  }
+  app.innerHTML = `<div class="ses dlg"><div class="bar"><button class="x" data-quit aria-label="Stoppen">✕</button><div><b>${d.t}</b><br><span class="mut">${d.who}</span></div></div><div class="chat"><p class="mut">${esc(d.s)}</p>${bub}</div><div class="foot">${foot}</div></div>`;
+  scrollTo(0, document.body.scrollHeight);
+}
+function dlgTime() { const s = clamp((Date.now() - dlg.t0) / 1000, 0, 60); dlg.t0 = Date.now(); log(x => { x.sec += s; }); }
+function answer(k) {
+  const s = dlg.d.steps[dlg.i], o = s.o[k]; dlgTime();
+  if (o[0] === '-') { dlg.miss[k] = 1; dlg.wrong++; save(); return drawDlg(); }
+  dlg.log.push({ who: 1, de: o[1], nl: o[2] });
+  dlg.i++;
+  const n = dlg.d.steps[dlg.i], tail = n ? [n.de, n.nl] : dlg.d.end;
+  dlg.log.push({ who: 0, de: o[3] + ' ' + tail[0], nl: o[4] + ' ' + tail[1] });
+  if (n) shuffle(); else S.dlg[dlg.d.id] = (S.dlg[dlg.d.id] || 0) + 1;
+  save(); drawDlg(); auto(o[3] + ' ' + tail[0]);
+}
+function send() {
+  const s = dlg.d.steps[dlg.i], v = $('#inp').value; if (!v.trim()) return $('#inp').focus();
+  const a = fold(v), sc = s.o.map((o, k) => { const b = fold(o[1]); return { k, o, r: 1 - lev(a, b) / Math.max(a.length, b.length) }; }).sort((x, y) => y.r - x.r)[0];
+  if (sc.r === 1 && sc.o[0] === '-') { dlg.wrong++; dlgTime(); dlg.msg = `<p class="fb g1">${esc(sc.o[2])}</p>`; }
+  else {
+    const best = s.o.map((o, k) => ({ k, o, r: o[0] === '+' ? 1 - lev(a, fold(o[1])) / Math.max(a.length, fold(o[1]).length) : -1 })).sort((x, y) => y.r - x.r)[0];
+    if (best.r === 1) return answer(best.k);
+    if (best.r >= 0.6) dlg.msg = `<div class="fb g2"><b>Bijna. Kijk wat er anders is:</b><p lang="de">${diff(v, best.o[1])}</p></div>`;
+    else dlg.msg = '<p class="fb g2">Dat herken ik niet. Het kan goed Duits zijn, maar ik ken alleen vaste antwoorden. Tik op Voorbeeld om er een te zien.</p>';
+  }
+  drawDlg(); $('#inp').value = v; $('#inp').focus({ preventScroll: true });
+}
+
+/* ---------- Voortgang ---------- */
+function stats() {
+  const n = dayNum(), cs = CARDS.map(c => S.cards[c.id]).filter(Boolean), k = cs.filter(c => c.s >= 21).length, m = cs.length - k;
+  const last = Array.from({ length: 14 }, (_, i) => n - 13 + i), mx = Math.max(S.set.goal, ...last.map(x => day(x).sec / 60));
+  const all = Object.values(S.days), tot = all.reduce((a, d) => a + d.sec, 0), an = all.reduce((a, d) => a + d.n, 0), ok = all.reduce((a, d) => a + d.ok, 0);
+  const wk = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
+  const weak = Object.entries(S.g).map(([t, x]) => ({ t, p: x.ok / (x.ok + x.bad), n: x.ok + x.bad })).sort((a, b) => a.p - b.p);
+  const time = tot >= 3600 ? `${Math.floor(tot / 3600)}u ${Math.round(tot % 3600 / 60)}m` : `${Math.round(tot / 60)} min`;
+  return `<header class="top"><h1>Voortgang</h1></header>
+  <div class="nums"><div><b>${streak()}</b><span>dagen op rij</span></div><div><b>${time}</b><span>geoefend</span></div><div><b>${an ? Math.round(ok / an * 100) + '%' : '–'}</b><span>goed</span></div></div>
+  <h2>Woorden</h2>
+  <div class="stack" role="img" aria-label="${k} bekend, ${m} aan het leren, ${CARDS.length - cs.length} nieuw"><i class="k" style="flex:${k}"></i><i class="m" style="flex:${m}"></i><i style="flex:${CARDS.length - cs.length}"></i></div>
+  <p class="leg"><span><i class="k"></i>${k} bekend</span><span><i class="m"></i>${m} aan het leren</span><span><i></i>${CARDS.length - cs.length} nieuw</span></p>
+  <p class="mut">Bekend betekent: je onthoudt het naar verwachting minstens drie weken.</p>
+  <h2>Minuten per dag</h2>
+  <div class="bars">${last.map(x => { const v = Math.round(day(x).sec / 60); return `<div><span>${v || ''}</span><i class="${v >= S.set.goal ? 'hit' : ''}" style="height:${v / mx * 90}px"></i><em>${wk[new Date(x * 864e5).getUTCDay()]}</em></div>`; }).join('')}</div>
+  <h2>Grammatica</h2>
+  ${weak.length ? `<ul class="list">${weak.map(w => `<li><details><summary><span>${RULES[w.t][0]}</span><b>${Math.round(w.p * 100)}%</b></summary><p>${esc(RULES[w.t][1])}</p></details></li>`).join('')}</ul>` : '<p class="mut">Na je eerste invuloefeningen zie je hier welke regels nog lastig zijn.</p>'}
+  <h2>Woordenlijst</h2>
+  ${Object.entries(THEMES).map(([t, name]) => { const L = CARDS.filter(c => c.th === t); return `<details class="wl"><summary><span>${name}</span><b>${L.filter(c => S.cards[c.id]).length}/${L.length}</b></summary><ul class="list">${L.map(c => { const x = S.cards[c.id]; return `<li><i class="dot ${x ? (x.s >= 21 ? 'k' : 'm') : ''}"></i><span lang="de">${art(c.de)}</span><span>${esc(c.nl)}</span></li>`; }).join('')}</ul></details>`; }).join('')}`;
+}
+
+/* ---------- Instellingen ---------- */
+function settings() {
+  const s = S.set, cur = voice();
+  return `<header class="top"><h1>Instellingen</h1></header>
+  <h2>Dagdoel</h2><div class="seg">${[10, 15, 20, 30].map(m => `<button data-goal="${m}" aria-pressed="${s.goal === m}">${m} min</button>`).join('')}</div>
+  <p class="mut">Vijf minuten is genoeg voor je reeks. Eén gemiste dag per week breekt hem niet.</p>
+  <h2>Onderwerpen</h2>${Object.entries(THEMES).map(([k, t]) => `<label class="chk"><input type="checkbox" data-theme="${k}" ${s.themes.includes(k) ? 'checked' : ''}><span>${t}</span></label>`).join('')}
+  <h2>Uitspraak</h2>
+  ${hasVoice() ? `<label class="chk"><input type="checkbox" data-sound ${s.sound ? 'checked' : ''}><span>Zinnen automatisch voorlezen</span></label>
+  <label class="fld">Stem<select data-voice>${voices.map(v => `<option value="${esc(v.voiceURI)}" ${v === cur ? 'selected' : ''}>${esc(v.name)}${v.localService ? '' : ' (alleen online)'}</option>`).join('')}</select></label>
+  <label class="fld">Tempo<input type="range" min="0.6" max="1.1" step="0.1" value="${s.rate}" data-rateset></label>
+  <button class="sec wide" data-say="Guten Tag! Schön, dass du Deutsch lernst.">Test de stem</button>`
+    : '<p class="warn">Er is geen Duitse stem gevonden, dus luisteroefeningen worden overgeslagen. Android: zoek in de telefooninstellingen op tekst-naar-spraak en download Duits. iPhone: Toegankelijkheid, Gesproken materiaal, Stemmen, Duits. Open de app daarna opnieuw.</p>'}
+  <h2>Reservekopie</h2><p class="mut">Je voortgang staat alleen op deze telefoon. Bewaar af en toe een kopie.</p>
+  <div class="two"><button class="sec" data-export>Kopie bewaren</button><button class="sec" data-import>Kopie terugzetten</button></div><input type="file" id="file" accept=".json,application/json" hidden><p id="note" class="mut" role="status">${toast}</p>`;
+}
+function doExport() {
+  const a = document.createElement('a'), u = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
+  a.href = u; a.download = 'bijna-duits-kopie.json'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+}
+async function doImport(f) {
+  try {
+    const o = JSON.parse(await f.text());
+    if (o.v !== 1 || typeof o.cards !== 'object') throw 0;
+    if (!confirm('Dit vervangt je huidige voortgang. Doorgaan?')) return;
+    S = merge(o); save(); toast = 'Kopie teruggezet.';
+  } catch (e) { toast = 'Dit bestand is geen geldige kopie.'; }
+  render(); toast = '';
+}
+
+/* ---------- Bediening ---------- */
+function quit() { try { if (history.state && history.state.s) return history.back(); } catch (e) {} closeAll(); }
+function closeAll() { try { speechSynthesis.cancel(); } catch (e) {} ses = null; if (dlg) dlg = { mode: dlg.mode }; render(); }
+addEventListener('popstate', closeAll);
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const D = b.dataset, has = k => k in D;
+  if (has('say')) return say(D.say);
+  if (has('slow')) return say(D.slow, true);
+  if (has('key')) { const i = $('#inp'), p = i.selectionStart ?? i.value.length; i.setRangeText(D.key, p, i.selectionEnd ?? p, 'end'); return i.focus({ preventScroll: true }); }
+  if (has('go')) { view = D.go; return render(); }
+  if (has('start')) return start(+D.start);
+  if (has('more')) return start(5, 5);
+  if (has('quit')) return quit();
+  if (has('dlg')) return startDlg(D.dlg);
+  if (has('opt')) return answer(+D.opt);
+  if (has('mode')) { dlg.mode = D.mode; dlg.msg = ''; return drawDlg(); }
+  if (has('send')) return send();
+  if (has('help')) { const o = dlg.d.steps[dlg.i].o.find(x => x[0] === '+'); dlg.msg = `<div class="fb g2"><p lang="de"><b>${esc(o[1])}</b></p><p>${esc(o[2])}</p></div>`; const v = $('#inp').value; drawDlg(); $('#inp').value = v; return; }
+  if (has('tr')) { dlg.log[+D.tr].open = 1; return drawDlg(); }
+  if (has('goal')) { S.set.goal = +D.goal; save(); return render(); }
+  if (has('export')) return doExport();
+  if (has('import')) return $('#file').click();
+  if (!ses) return;
+  if (has('seen')) return seen();
+  if (has('show')) { ses.state = 'done'; return drawItem(); }
+  if (has('rate')) return commit(+D.rate);
+  if (has('check')) return doCheck();
+  if (has('next')) return commit(ses.g);
+  if (has('override')) { const c = ses.it.c; if (ses.it.type === 'gram') { S.g[c.tag].bad--; S.g[c.tag].ok++; } return commit(3); }
+  if (has('hint')) { const { c, type } = ses.it; ses.hint = true; const w = want(); $('#fb').innerHTML = `<p class="tip">${type === 'dict' ? esc(c.tr) : `Begint met <b lang="de">${esc(w.slice(0, Math.max(1, Math.floor(w.length / 3))))}</b>, ${w.length} letters`}</p>`; $('#inp').focus({ preventScroll: true }); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'inp') { e.preventDefault(); ses ? doCheck() : dlg && dlg.d && send(); } });
+document.addEventListener('change', e => {
+  const t = e.target, D = t.dataset;
+  if (D.theme) { const s = new Set(S.set.themes); t.checked ? s.add(D.theme) : s.delete(D.theme); if (!s.size) { t.checked = true; return; } S.set.themes = Object.keys(THEMES).filter(k => s.has(k)); }
+  else if ('sound' in D) S.set.sound = t.checked;
+  else if ('voice' in D) S.set.voice = t.value;
+  else if ('rateset' in D) S.set.rate = +t.value;
+  else if (t.id === 'file' && t.files[0]) return doImport(t.files[0]);
+  else return;
+  save();
+});
+render();
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); } catch (e) {}
+try { if (/^https?:/.test(location.protocol) && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+
+</script>
+</body>
+</html>
